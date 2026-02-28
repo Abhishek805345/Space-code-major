@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+
+    <style>
+       /* =======================
+   RESET & BASE
+======================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Inter, Arial, sans-serif;
+}
+
+
+body {
+      background: #f8fafc;
+  color: #0f172a;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "SF Pro Text",
+    "SF Pro Display",
+    Inter,
+    Segoe UI,
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+
+
+/* =======================
+   NAVBAR
+======================= */
+nav {
+  height: 60px;
+  background: #0f172a;
+  color: #e5e7eb;
+  padding: 0 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+  box-shadow: 0 4px 16px rgba(15,23,42,0.25);
+}
+
+nav .logo {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+/* Nav list */
+nav ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 100%;
+}
+
+nav ul li {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+nav ul li a {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  color: #e5e7eb;
+  text-decoration: none;
+  font-size: 14px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+nav ul li a:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+/* =======================
+   HAMBURGER BUTTON
+======================= */
+#hambutton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+#hambutton img {
+  display: block;
+  opacity: 0.9;
+}
+
+/* =======================
+   HAMBURGER MENU
+======================= */
+.ham {
+  position: absolute;
+  top: 64px;
+  right: 24px;
+  width: 220px;
+  background: #020617;
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+  display: none;
+  z-index: 999;
+}
+
+.ham.active {
+  display: block;
+}
+
+.ham ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ham ul li button {
+  width: 100%;
+  background: transparent;
+  color: #e5e7eb;
+  border: none;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ham ul li button:hover {
+  background: #1e293b;
+}
+
+/* =======================
+   HERO SECTION
+======================= */
+.hero {
+  position: relative;
+  height: 70vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: #020617;
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.18;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: #f8fafc;
+}
+
+.hero-content h1 {
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.hero-content p {
+  margin-top: 6px;
+  font-size: 18px;
+  color: #cbd5e1;
+}
+
+/* =======================
+   MAIN CONTAINER
+======================= */
+.container {
+  padding: 50px 40px;
+  text-align: center;
+}
+
+.container h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.container p {
+  margin-top: 6px;
+  font-size: 16px;
+  color: #64748b;
+}
+
+/* =======================
+   PRIMARY BUTTON
+======================= */
+.create-project-btn {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 12px 28px;
+  background: linear-gradient(135deg, #4f46e5, #4338ca);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(79,70,229,0.25);
+  transition: all 0.25s ease;
+}
+
+.create-project-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(79,70,229,0.35);
+}
+
+/* =======================
+   STATS
+======================= */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+  margin-top: 50px;
+}
+
+.stat-card {
+  background: #ffffff;
+  padding: 26px;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 6px 18px rgba(15,23,42,0.06);
+}
+
+.stat-card h3 {
+  font-size: 30px;
+  font-weight: 700;
+  color: #4338ca;
+}
+
+/* =======================
+   FEATURES
+======================= */
+.features {
+  margin-top: 80px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 26px;
+  margin-top: 26px;
+}
+
+.feature-card {
+  background: #ffffff;
+  padding: 26px;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 6px 18px rgba(15,23,42,0.06);
+  text-align: left;
+}
+
+.feature-card h3 {
+  font-size: 18px;
+  color: #4338ca;
+  margin-bottom: 8px;
+}
+
+.feature-card p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* =======================
+   RECENT ACTIVITY
+======================= */
+.recent {
+  margin-top: 80px;
+}
+
+.recent-box {
+  background: #ffffff;
+  padding: 26px;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 6px 18px rgba(15,23,42,0.06);
+  max-width: 800px;
+  margin: auto;
+  color: #64748b;
+}
+
+/* =======================
+   FOOTER
+======================= */
+footer {
+  background: #0f172a;
+  color: #94a3b8;
+  padding: 48px 32px;
+  margin-top: 90px;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 32px;
+}
+
+footer h3 {
+  color: #f8fafc;
+  margin-bottom: 10px;
+}
+
+footer a {
+  color: #94a3b8;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 6px;
+}
+
+footer a:hover {
+  color: #e5e7eb;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 32px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+
+
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo">Space Code</div>
+        <ul>
+            <li><a href="/post-home/<%=data.data._id%>">Home</a></li>        <!--  bcz i passed the complete in result as {data} in backend-->
+            <li><a href="/get-room/<%= data.data._id %>">Code Rooms</a></li>
+            <li><a href="/get-interview-room/<%= data.data._id %>">Interview Rooms</a></li>
+            <li><a href="/logout/<%= data.data._id %>">Logout</a></li>
+            <li><div ><button id="hambutton" onclick="expand()"><img src="/ham.png" width="22px"/></button> </div></li>
+        </ul>
+    </nav>
+    <div class="ham">
+        <ul>
+            <li><a href="/account/setting/<%=data.data._id%>"><button>settings</button></a> </li>
+       <li> <a href="/room/setting/<%=data.data._id%>"><button>Room settings</button></a></li>
+        </ul>
+    </div>
+    <!-- Hero Section -->
+    <section class="hero">
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="/hero.mp4" type="video/mp4">
+        </video>
+
+        <div class="hero-content">
+            <h1>Welcome, <%= data.data.username %> 👋</h1>
+            <p>You have successfully logged in</p>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <div class="container">
+        <h1>Dashboard</h1>
+        <p>Manage your account, settings, and activities from here.</p>
+
+        <a href="/create-project/<%= data.data._id %>" class="create-project-btn">
+            Create Project
+        </a>
+
+        <!-- Stats -->
+        <div class="stats">
+            <div class="stat-card">
+                <h3>5</h3>
+                <p>Projects Created</p>
+            </div>
+            <div class="stat-card">
+                <h3><%=data.data.mycurrentroom%></h3>
+                <p>Active Rooms</p>
+            </div>
+            <div class="stat-card">
+                <h3><%=data.data.mycurrentroom%></h3>
+                <p>Collaborations</p>
+            </div>
+            <div class="stat-card">
+                <h3>soon..</h3>
+                <p>Messages Today</p>
+            </div>
+        </div>
+
+        <!-- Features -->
+        <div class="features">
+            <h1>Platform Features</h1>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>Live Collaboration</h3>
+                    <p>Work together in real time with team members.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Project Rooms</h3>
+                    <p>Organize work using dedicated rooms.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Chat & Audio</h3>
+                    <p>Communicate using live chat and audio.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Secure Access</h3>
+                    <p>Authentication with session security.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="recent">
+            <h1>Recent Activity</h1>
+            <div class="recent-box">
+                this feature will be available soon..
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h3>Code Space</h3>
+                <p>Collaborate. Build. Ship faster.</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <a href="#">Dashboard</a>
+                <a href="#">Projects</a>
+                <a href="#">Settings</a>
+            </div>
+            <div>
+                <h3>Support</h3>
+                <a href="#">Help Center</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 Code Space. All rights reserved.
+        </div>
+    </footer>
+<script>
+function expand() {
+  document.querySelector('.ham').classList.toggle('active');
+}
+
+</script>
+</body>
+</html>
